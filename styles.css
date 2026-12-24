@@ -414,11 +414,11 @@ strong { color: #fff; font-weight: 600; }
   .print-grid .poster { height: 700px; width: 495px; }
 
   /* video */
-  .video { padding-top: 60px; padding-bottom: 50px; }
+  .video { padding-top: 50px; padding-bottom: 30px; }
   .video-head { margin-bottom: 10px; }
   .video-head p:not(.kicker) { font-size: 22px; }
   .reel { gap: 18px 34px; }
-  .thumb img { height: 215px; }
+  .thumb img { height: 246px; }
   .cap { font-size: 20px; margin-top: 8px; }
   .cap small { font-size: 16px; }
 
