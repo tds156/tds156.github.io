@@ -40,6 +40,7 @@
 // Without JavaScript the links still open the video in a new tab.
 (() => {
   const player = document.getElementById("player");
+  if (!player) return; // not on the case study page
   const box = player.querySelector(".player-box");
   const link = player.querySelector("a");
   const closeBtn = player.querySelector(".lb-close");
@@ -79,6 +80,7 @@
 // Turns by itself, by dragging, or with the buttons; clicking a card opens its section.
 (() => {
   const wheel = document.getElementById("wheel");
+  if (!wheel) return; // not on the case study page
   const cards = [...wheel.querySelectorAll(".card")];
   const link = wheel.querySelector(".wheel-link");
   const pauseBtn = wheel.querySelector("[data-pause]");
