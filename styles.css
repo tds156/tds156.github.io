@@ -336,6 +336,16 @@ strong { color: #fff; font-weight: 600; }
   .s4, .s3 { grid-column: span 6; }
   .r2 { grid-row: auto; }
 }
+/* Tablet / half-width window: these two have no neighbour, so they fill the row */
+@media screen and (min-width: 761px) and (max-width: 1100px) {
+  .experience, .ui { grid-column: 1 / -1; }
+  .experience { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 28px; align-content: start; }
+  .experience .ptitle { grid-column: 1 / -1; }
+  .ui { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); column-gap: 32px; grid-template-rows: 1fr auto auto 1fr; }
+  .ui .kicker { align-self: end; }
+  .ui .shot { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
+  .stats li { flex-direction: column; align-items: center; gap: 2px; font-size: 14px; }
+}
 @media screen and (max-width: 760px) {
   .deck { grid-template-columns: 1fr; }
   .s2, .s3, .s4, .s6 { grid-column: 1 / -1; }
