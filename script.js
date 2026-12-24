@@ -35,3 +35,42 @@
     startX = null;
   });
 })();
+
+// Video player: opens a LinkedIn embed or a local file over the page.
+// Without JavaScript the links still open the video in a new tab.
+(() => {
+  const player = document.getElementById("player");
+  const box = player.querySelector(".player-box");
+  const link = player.querySelector("a");
+  const closeBtn = player.querySelector(".lb-close");
+  let last = null;
+
+  const close = () => {
+    player.hidden = true;
+    box.replaceChildren(); // stops playback
+    document.body.style.overflow = "";
+    if (last) last.focus();
+  };
+
+  document.querySelectorAll(".clip").forEach((clip) => clip.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    last = clip;
+    const { embed, video } = clip.dataset;
+    const el = document.createElement(video ? "video" : "iframe");
+    el.src = video || embed;
+    if (video) { el.controls = true; el.autoplay = true; el.playsInline = true; }
+    else { el.allowFullscreen = true; el.title = clip.querySelector(".cap").firstChild.textContent; }
+    box.classList.toggle("wide", Boolean(video));
+    box.replaceChildren(el);
+    link.href = clip.href;
+    link.hidden = Boolean(video);
+    player.hidden = false;
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  }));
+
+  closeBtn.addEventListener("click", close);
+  player.addEventListener("click", (e) => { if (e.target === player) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !player.hidden) close(); });
+})();
