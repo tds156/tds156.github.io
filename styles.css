@@ -119,6 +119,7 @@ strong { color: #fff; font-weight: 600; }
 /* ---------- Hero ---------- */
 .hero {
   display: flex; flex-direction: column; justify-content: center; align-items: center;
+  container-type: inline-size; /* title and figure scale with this panel */
   min-height: clamp(420px, 46vw, 680px);
   text-align: center;
 }
@@ -130,13 +131,13 @@ strong { color: #fff; font-weight: 600; }
 .hero-word {
   display: flex; align-items: center; justify-content: center;
   font-family: var(--display); font-weight: 600;
-  font-size: clamp(76px, 12.5vw, 210px);
+  font-size: 21.3cqi; white-space: nowrap;
   line-height: .8; letter-spacing: .01em;
   color: var(--cream);
   z-index: 1;
 }
 .hero-fig {
-  width: clamp(130px, 17vw, 270px);
+  width: 29cqi; flex: none;
   margin: 0 -.06em;
   border-radius: 10px;
   transform: rotate(-3deg);
@@ -347,8 +348,6 @@ strong { color: #fff; font-weight: 600; }
   .intro-photo { width: 96px; height: 128px; }
   .facts span { width: 58px; letter-spacing: .06em; }
   .hero { min-height: 420px; padding-left: 12px; padding-right: 12px; }
-  .hero-word { font-size: 17vw; }
-  .hero-fig { width: 25vw; }
   .hero-roles { letter-spacing: .14em; font-size: 11px; padding: 0 8px; }
   .toc { grid-template-columns: repeat(4, 1fr); }
   .mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: auto; aspect-ratio: auto; }
