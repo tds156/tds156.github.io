@@ -354,8 +354,9 @@ strong { color: #fff; font-weight: 600; }
   .card { top: 32px; border-radius: 10px; }
   .wheel-info { bottom: 22px; }
   .split, .app, .social, .events, .brochure, .campaigns, .print { grid-template-columns: 1fr; }
-  .intro-body { grid-template-columns: 96px minmax(0, 1fr); }
-  .intro-photo { width: 96px; height: 128px; }
+  .intro-body { display: block; } /* text wraps around the photo */
+  .intro-photo { float: left; width: 112px; height: 150px; margin: 4px 16px 8px 0; }
+  .facts { clear: both; padding-top: 6px; }
   .facts span { width: 58px; letter-spacing: .06em; }
   .hero { min-height: 420px; padding-left: 12px; padding-right: 12px; }
   .hero-roles { letter-spacing: .14em; font-size: 11px; padding: 0 8px; }
@@ -364,9 +365,9 @@ strong { color: #fff; font-weight: 600; }
   .mosaic img { aspect-ratio: 3 / 2; height: auto; }
   .mosaic .m-main { grid-column: 1 / -1; grid-row: auto; }
   .mosaic .m-wide, .mosaic .m-tall { grid-column: auto; grid-row: auto; }
-  .phones { height: 74vw; }
+  .phones { height: 52vw; }
   .row, .feed { flex-wrap: wrap; }
-  .feed .row img { flex-basis: 40%; }
+  .feed .row img { flex-basis: calc(var(--r) * 45%); } /* equal heights in each pair */
   .row img.full, .feed .row img.full { flex: 1 0 100%; }
   .print-grid { grid-template-columns: 1fr 1fr; }
   .print-grid .logo { aspect-ratio: 1; }
