@@ -9,7 +9,7 @@
 
   const show = (n) => {
     i = (n + items.length) % items.length;
-    img.src = items[i].currentSrc || items[i].src;
+    img.src = items[i].dataset.full || items[i].src;
     img.alt = items[i].alt;
     cap.textContent = items[i].alt;
   };
@@ -171,3 +171,10 @@
   setPaused(paused);
   render();
 })();
+
+// Once the cover has loaded, fetch the remaining pictures in page order,
+// so sections are already filled when the visitor scrolls to them.
+addEventListener("load", () => {
+  if (navigator.connection && navigator.connection.saveData) return;
+  document.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = "eager"; });
+});
