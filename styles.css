@@ -221,7 +221,7 @@ strong { color: #fff; font-weight: 600; }
 .shot span { display: block; margin-top: 10px; font-size: 14px; font-weight: 500; color: var(--cream); }
 
 /* Brochure */
-.brochure, .social, .print { display: grid; grid-template-columns: minmax(220px, .8fr) 2.4fr; gap: clamp(18px, 3vw, 40px); align-items: center; }
+.brochure, .campaigns, .social, .print { display: grid; grid-template-columns: minmax(220px, .8fr) 2.4fr; gap: clamp(18px, 3vw, 40px); align-items: center; }
 .pages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
 .pages img { width: 100%; aspect-ratio: 1275 / 1650; object-fit: cover; border-radius: 3px; box-shadow: 0 18px 24px -14px rgba(0,0,0,.6); }
 
@@ -230,9 +230,11 @@ strong { color: #fff; font-weight: 600; }
 .stats li { display: flex; align-items: baseline; justify-content: center; gap: 12px; font-size: 16px; }
 .stats b { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 4.4vw, 68px); line-height: 1; color: var(--teal); }
 
-/* Social */
-.feed { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-.feed img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+/* Rows of uncropped images: each image sets --r (width / height), so a row shares one height */
+.rows { display: grid; gap: 12px; }
+.row, .feed { display: flex; gap: 12px; align-items: flex-start; }
+.row img { flex: var(--r) 1 0; min-width: 0; width: 0; height: auto; aspect-ratio: var(--r); border-radius: 4px; }
+.feed .row { display: contents; }
 
 /* Logos & print */
 .print-grid { display: grid; grid-template-columns: 1fr 1fr .467fr .67fr; gap: 12px; }
@@ -299,7 +301,7 @@ strong { color: #fff; font-weight: 600; }
   .deck { grid-template-columns: 1fr; }
   .s2, .s3, .s4, .s6 { grid-column: 1 / -1; }
   .panel { min-height: 0; }
-  .split, .app, .social, .events, .brochure, .print { grid-template-columns: 1fr; }
+  .split, .app, .social, .events, .brochure, .campaigns, .print { grid-template-columns: 1fr; }
   .intro-body { grid-template-columns: 96px minmax(0, 1fr); }
   .intro-photo { width: 96px; height: 128px; }
   .facts span { width: 58px; letter-spacing: .06em; }
@@ -313,8 +315,9 @@ strong { color: #fff; font-weight: 600; }
   .mosaic .m-main { grid-column: 1 / -1; grid-row: auto; }
   .mosaic .m-wide, .mosaic .m-tall { grid-column: auto; grid-row: auto; }
   .phones { height: 74vw; }
-  .feed { grid-template-columns: repeat(2, 1fr); }
-  .feed img:first-child { grid-column: 1 / -1; }
+  .row, .feed { flex-wrap: wrap; }
+  .feed .row img { flex-basis: 40%; }
+  .row img.full, .feed .row img.full { flex: 1 0 100%; }
   .print-grid { grid-template-columns: 1fr 1fr; }
   .print-grid .logo { aspect-ratio: 1; }
   .print-grid img.poster { grid-column: 1 / -1; }
@@ -384,7 +387,8 @@ strong { color: #fff; font-weight: 600; }
   .role p:not(.meta) { font-size: 24px; }
 
   /* split slides */
-  .split, .app, .social { grid-template-columns: 520px 1fr; column-gap: 70px; }
+  .split, .app { grid-template-columns: 520px 1fr; column-gap: 70px; }
+  .campaigns, .social { grid-template-columns: 420px 1fr; column-gap: 60px; }
   .events { grid-template-columns: 420px 1fr; column-gap: 60px; }
   .mags { gap: 10px 40px; }
   .mags img { max-height: 320px; width: auto; margin: 0 auto; }
@@ -394,7 +398,8 @@ strong { color: #fff; font-weight: 600; }
   .mosaic .m-wide { grid-column: 2; grid-row: 2; }
   .mosaic .m-tall { grid-column: 3; grid-row: 2; }
   .phones { height: 700px; }
-  .feed { padding-right: 0; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .rows, .feed { display: grid; gap: 18px; }
+  .row, .feed .row { display: flex; gap: 18px; }
 
   /* web */
   .ui { display: grid; grid-template-columns: 520px 1fr; column-gap: 70px; grid-template-rows: 1fr auto auto 1fr; }
