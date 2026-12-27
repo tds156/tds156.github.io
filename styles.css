@@ -356,6 +356,20 @@ strong { color: #fff; font-weight: 600; }
 .case-end .actions { justify-content: center; display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ---------- Responsive ---------- */
+/* App case study */
+.case-app { padding: clamp(24px, 4vw, 64px); }
+.case-app .copy > p:not(.kicker) { font-size: 17px; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 24px); }
+.trio figure { margin: 0; }
+.trio img, .app-steps img, .duo img { width: 100%; height: auto; border-radius: 6% / 3%; box-shadow: 0 18px 28px -14px rgba(0,0,0,.65); }
+.trio figcaption { margin-top: 12px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.trio figcaption b { display: block; font-weight: 600; font-size: 16px; color: var(--cream); }
+.app-spreads .one, .app-spreads .duo { height: clamp(260px, 30vw, 440px); display: flex; justify-content: center; align-items: center; gap: 20px; }
+.app-spreads .one { height: auto; aspect-ratio: 1148 / 595; }
+.app-spreads .one img { width: 100%; height: auto; border-radius: 6px; box-shadow: none; }
+.trio img { aspect-ratio: 430 / 928; object-fit: cover; object-position: top; }
+.app-spreads .duo img { width: auto; height: 100%; }
+
 @media screen and (max-width: 1100px) {
   .s2 { grid-column: span 3; }
   .s4, .s3 { grid-column: span 6; }
@@ -409,6 +423,11 @@ strong { color: #fff; font-weight: 600; }
   .case-cover { max-width: 300px; }
   .steps { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
   .steps li:last-child { grid-column: 1 / -1; }
+  .app-steps li:last-child img { width: calc(50% - 8px); }
+  .app-spreads .one { aspect-ratio: auto; }
+  .app-spreads .duo { gap: 12px; height: 76vw; max-height: 440px; }
+  .trio figcaption { font-size: 12px; }
+  .trio figcaption b { font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
